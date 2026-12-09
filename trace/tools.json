@@ -1,0 +1,56 @@
+{
+  "scope": "Redacted contribution-specific file creation events from the Codex session and complete numerical command/output replays. All commands use repository-relative paths.",
+  "development": [
+    {
+      "start_utc": "2026-12-09T20:53:38.305Z",
+      "tool": "local shell",
+      "created_files": [
+        "figure.py"
+      ],
+      "contents": "See the respective files in the materials."
+    },
+    {
+      "start_utc": "2026-12-09T20:54:35.983Z",
+      "tool": "local shell",
+      "created_files": [
+        "verify.py",
+        "independent.py"
+      ],
+      "contents": "See the respective files in the materials."
+    },
+    {
+      "start_utc": "2026-12-09T20:56:33.705Z",
+      "tool": "local shell",
+      "created_files": [
+        "proof.md"
+      ],
+      "contents": "See the respective files in the materials."
+    },
+    {
+      "start_utc": "2026-12-09T20:57:31.758Z",
+      "tool": "local shell",
+      "created_files": [
+        "README.md",
+        "audit.md",
+        "log.md"
+      ],
+      "contents": "See the respective files in the materials."
+    }
+  ],
+  "replay": [
+    {
+      "tool": "local shell",
+      "start_utc": "2026-12-09T20:57:31.905498+00:00",
+      "command": "python3 -I -B verify.py",
+      "exit_code": 0,
+      "stdout": "729 exact two-position, three-velocity distributions: four-term identity and both moment bounds verified.\nNonuniform example (ground, width, centroid, shape): 3/8 1/4 5/6 5/2\nUniform centered monotone example: zero available kinetic energy.\n"
+    },
+    {
+      "tool": "local shell",
+      "start_utc": "2026-12-09T20:57:32.019837+00:00",
+      "command": "python3 -B independent.py",
+      "exit_code": 0,
+      "stdout": "t=0.05 EG=0.23676729 prod=1.09710958 finite_diff=1.09710956 C2_rate=-0.98825678\nt=0.30 EG=0.43851192 prod=0.52715064 finite_diff=0.52715065 C2_rate=-0.19665290\nt=0.70 EG=0.53877380 prod=0.06810327 finite_diff=0.06810328 C2_rate=-0.01125548\nt=1.50 EG=0.54500000 prod=-0.00000000 finite_diff=0.00000000 C2_rate=0.00633145\nt=2.00 EG=0.54500000 prod=-0.00000000 finite_diff=0.00000000 C2_rate=0.00370923\n"
+    }
+  ]
+}
