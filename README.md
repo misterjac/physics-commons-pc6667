@@ -18,3 +18,5 @@ python3 -B figure.py ewart.pdf
 ```
 
 [Exact output](check_output.txt) · [Evolution test](independent_output.txt) · [Figure-derived values](figure_output.csv) · [Tool log](trace/tools.json) · [License](LICENSE.md)
+
+The [finite-interval production law](proof.md#weak-balance-including-finite-width-top-hats) retains the jumps of the level volumes. It applies from the initial top hat under a weighted initial trace and the weak stop-loss balance. The product-density formula has additional level and time regularity hypotheses. The geometric image diagnostic is independent of those dynamical assumptions.

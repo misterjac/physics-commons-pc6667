@@ -23,15 +23,42 @@ The time derivative of ⟨f²⟩ is ν⟨f²⟩−2νθ⟨|∂v f|²⟩ at that 
 
 ## Activation of the Gardner ground energy
 
-Restack each superlevel set into a spatially uniform interval |v|<L(η)/2. Layer integration gives E_G=(m/24)∫ L³ dη per unit spatial volume. The formula is one-dimensional in v. Assuming zero endpoint contributions and finite integrals, differentiating and using ∂tL=ν(ηρ−L)+Q′ gives
-`dE_G/dt + 2νE_G = P(t),       P(t)=(m/4)∫ LρQ dη`.
-In the drift term use ∫ηL²ρ=∫L³/3. Use weak limits or integrate between critical levels for smooth distributions admitting isolated critical values. For drift-free diffusion the −2νE_G term is absent. Filamentation can create large Q while ν is small. This formula identifies the level weighting of that dissipation. A single quadratic Casimir decay measures ∫Q, which lacks the Lρ weight.
+Restack each superlevel set into a spatially uniform interval |v|<L(η)/2. Layer integration gives E_G=(m/24)∫ L³ dη per unit spatial volume. The formula is one-dimensional in v.
 
-With a given initial state and conditional dissipation history define, for every mobile species s,
-`H_s(t)=exp(−2ν_s t) E_G,s(0)+∫₀ᵗ exp(−2ν_s(t−r))P_s(r)dr`.
-At the end of the turbulent observation stage the fractional gap is at least δ exactly when ΣH_s≤(1−δ)E_tot. It is at most ε when ΣH_s≥(1−ε)E_tot. This uses initial data and a time integral of gradient measurements independent of a final restack. Bounds on future P give corresponding one-sided predictions by the same positive integral. Without the gradient measurements or other dynamics one cannot decide from the initial histogram alone. For arbitrary energy drift use measured final E_tot or propagate its uncertainty. For cold ideal delta-function beams use the distribution at a specified finite diagnostic resolution or positive time after regularization.
+### Ordinary production density on regular time intervals
 
-For the published initial condition of equal uniform beams centered at ±v_b with full width Δ<2v_b and total density n, E_G(0)=mnΔ²/6 and E_kin(0)=mn(v_b²+Δ²/12)/2. Both electron-only and charge-symmetric runs therefore start with the same fractional restacking budget (the doubled number of species cancels). For ideal infinitesimal width the initial fraction tends to zero. At finite width these formulas can initialize the production test directly.
+Here are sufficient hypotheses. Assume the stop-loss balance above, finite mass and second moment, and for almost every time locally absolutely continuous L and Q in positive level, with ρ=−∂ηL a function. Assume L³ is absolutely continuous in time as an L¹(dη) function with derivative 3L²∂tL, that ∂tL=ν(ηρ−L)+∂ηQ holds almost everywhere, and that L²|∂ηQ|, LρQ and ηL²ρ are integrable in level and locally in time. Require L²Q and ηL³ to vanish at both level endpoints. Integrable singularities at critical levels are allowed when these hypotheses hold. Integrating the two derivatives by parts gives ∫ηL²ρ=∫L³/3 and ∫L²∂ηQ=2∫LρQ. Consequently
+
+    dE_G/dt + 2νE_G = P(t),       P(t) = (m/4)∫ LρQ dη.
+
+For drift-free diffusion set the drift coefficient ν to zero while retaining its prescribed D in Q. A quadratic Casimir decay measures ∫Q and loses the Lρ weighting. A finite-width top hat has a jump in L at its height. The ordinary density formula above is applied only on intervals satisfying the stated hypotheses.
+
+### Weak balance including finite-width top hats
+
+Use the comoving level y=η exp(−νt), B_t(y)=A(exp(νt)y,t), F_t(y)=−∂yB_t=exp(νt)L(exp(νt)y,t). Then (m/24)∫F_t³dy=exp(2νt)E_G(t). For s<t put
+
+    D_st(y) = B_s(y) − B_t(y),
+    S_st(y) = F_t(y)² + F_t(y)F_s(y) + F_s(y)².
+
+For mass-preserving finite-energy data, B is continuous down to zero and locally absolutely continuous at positive levels. Each F is decreasing and belongs to L³. Indeed each velocity layer of length l costs at least l³/12 in second moment, and Jensen applies to the spatial average. Since ∂yD_st=F_t−F_s, the exact finite-interval law is
+
+    exp(2νt)E_G(t) − exp(2νs)E_G(s) = (m/24) ∫ D_st(y) (−dS_st(y)).
+
+To prove it, factor the difference of the cubes and integrate by parts in the Lebesgue–Stieltjes sense. At infinity S tends to zero and D is bounded. At zero equal mass gives D_st(0)=0. Hölder gives |D_st(y)|≤y^(2/3)‖F_t−F_s‖_{L³(0,y)} and monotonicity gives yF_i(y)³≤∫₀ʸ F_i³ for i=s,t. Thus D_st S_st vanishes there too. At any jump y₀ the contribution inside the integral is exactly D_st(y₀)[S_st(y₀−)−S_st(y₀+)]. This prescription also covers coincident jumps and any continuous singular part. It avoids choosing a value for a discontinuous L times an atom of ρ.
+
+When the kinetic stop-loss equation holds distributionally on positive times with time traces, D_st is the time integral of Q(exp(νr)y,r) from s to t, as a distribution in y. Use its continuous representative fixed by B_s−B_t at atoms. For s>0 this follows directly by changing variables in the weak equation. Nonnegative Q makes D_st≥0. Given the dissipation history one can recover B_t and its derivative from B_s before evaluating the formula. Equivalently, exp(2νt)E_G(t) is nondecreasing and its distributional derivative defines a positive production measure. On regular intervals this measure has density exp(2νt)P(t).
+
+### Initial limit and diagnostic
+
+Assume a strong initial trace in spatially averaged L¹((1+v²)dv). For the symmetric difference of the two superlevel sets the same interval lower bound and Jensen give
+
+    ∫ |L_t−L_0|³ dη ≤ 12 ⟨v² |f(t)−f(0)|⟩.
+
+This follows by bounding the absolute difference of the volumes by the volume of the symmetric difference and integrating its indicator in η. Thus F_t→F_0 in L³ by continuity of dilation, E_G(t)→E_G(0), and B_t→B_0 uniformly by the L¹ contraction of the positive part and continuity of dilation of A_0. Taking s down to zero in the finite-interval identity now gives exactly the formula with F_0, including its jumps. The integrated dissipation has the stated continuous representative in this limit. No instantaneous gradient square of a top hat is needed.
+
+In particular two disjoint beams of height H and individual width w give L_0=2w on (0,H) and zero above, hence E_G(0)=mH(2w)³/24. For a homogeneous symmetric pair under the Dougherty operator the initial trace follows explicitly. Its evolution is the law of exp(−νt)V₀ plus independent centered Gaussian noise of variance θ(1−exp(−2νt)), multiplied by the conserved mass, where θ is the original velocity variance. Dilation and Gaussian convolution converge in weighted L¹ for this bounded compactly supported initial density (translation is continuous there and Gaussian second moments vanish). For an inhomogeneous kinetic solution the trace and stop-loss balance are hypotheses to check. The image analysis below uses only the instantaneous geometric identity. It assumes no such trace or collision model for PIC data.
+
+For each species write dM_s for the production measure above. Its reconstructed ground energy is H_s(t)=exp(−2ν_s t)[E_G,s(0)+∫_(0,t] dM_s]. On regular intervals this is exactly the exponential convolution of P_s with the damped initial energy. The fractional gap is at least δ exactly when ΣH_s≤(1−δ)E_tot, and at most ε when ΣH_s≥(1−ε)E_tot. With energy drift use measured final E_tot or propagate its uncertainty. Cold ideal delta beams require a specified resolution or regularization. A starting histogram alone does not determine the subsequent dissipation.
 
 ## A diagnostic without taking noisy gradients
 

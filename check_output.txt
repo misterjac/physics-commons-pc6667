@@ -1,3 +1,4 @@
 729 exact two-position, three-velocity distributions: four-term identity and both moment bounds verified.
 Nonuniform example (ground, width, centroid, shape): 3/8 1/4 5/6 5/2
 Uniform centered monotone example: zero available kinetic energy.
+Finite-interval Gardner law: all nine ordered step-profile pairs agree exactly.

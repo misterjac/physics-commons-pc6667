@@ -35,6 +35,22 @@ def measure(rows):
     return total
 
 
+def check_jumps():
+    # Comoving superlevel volumes on intervals of width one third.
+    # The first profile represents two disjoint beams of width 1/2.
+    profiles = [(1, 1, 1), (F(3, 2), F(3, 2), 0), (2, F(1, 2), F(1, 2))]
+    for start, end in product(profiles, repeat=2):
+        assert sum(start) == sum(end) == 3
+        sizes = [a*a + a*b + b*b for a, b in zip(start, end)] + [0]
+        stop_difference = F(0)
+        integral = F(0)
+        for i, (a, b) in enumerate(zip(start, end)):
+            stop_difference += F(b-a, 3)
+            integral += stop_difference * (sizes[i] - sizes[i+1])
+        delta = sum(F(b**3-a**3, 3) for a, b in zip(start, end))
+        assert stop_difference == 0 and integral == delta
+
+
 if __name__=="__main__":
     for state in product(range(3), repeat=6):
         measure([state[:3],state[3:]])
@@ -44,3 +60,5 @@ if __name__=="__main__":
     test=measure([[2,0,0,0,2],[0,2,0,0,0],[1,1,1,0,0]])
     print("Nonuniform example (ground, width, centroid, shape):",*(str(x) for x in test))
     print("Uniform centered monotone example: zero available kinetic energy.")
+    check_jumps()
+    print("Finite-interval Gardner law: all nine ordered step-profile pairs agree exactly.")
